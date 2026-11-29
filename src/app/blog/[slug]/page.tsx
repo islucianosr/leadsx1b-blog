@@ -67,10 +67,15 @@ export default function BlogPostEnPage({ params }: PageProps) {
     ? `/pt/blog/${post.alternateSlug}`
     : `/pt/blog`;
 
-  const contentParts = post.content.split("\n## ");
-  const midPoint = Math.floor(contentParts.length / 2);
-  const firstHalf = contentParts.slice(0, midPoint).join("\n## ");
-  const secondHalf = contentParts.slice(midPoint).join("\n## ");
+  const contentParts = post.content.split(/\r?\n## /);
+  let firstHalf = post.content;
+  let secondHalf = "";
+
+  if (contentParts.length > 1) {
+    const midPoint = Math.ceil(contentParts.length / 2);
+    firstHalf = contentParts.slice(0, midPoint).join("\n## ");
+    secondHalf = contentParts.slice(midPoint).join("\n## ");
+  }
 
   return (
     <div className="min-h-screen bg-white text-slate-900 antialiased flex flex-col justify-between">
@@ -84,7 +89,7 @@ export default function BlogPostEnPage({ params }: PageProps) {
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <Link href="/blog" className="flex items-center gap-1 font-bold text-violet-600 hover:text-violet-800 transition">
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/></svg>
               <span>Back to Stories</span>
             </Link>
             <span>/</span>
@@ -162,7 +167,9 @@ export default function BlogPostEnPage({ params }: PageProps) {
           <article className="lg:col-span-8 space-y-8 text-slate-800 leading-relaxed text-[15px]">
             <div dangerouslySetInnerHTML={{ __html: renderMarkdown(firstHalf) }} />
             <InArticleCTA locale="en" />
-            <div dangerouslySetInnerHTML={{ __html: renderMarkdown("## " + secondHalf) }} />
+            {secondHalf ? (
+              <div dangerouslySetInnerHTML={{ __html: renderMarkdown("## " + secondHalf) }} />
+            ) : null}
           </article>
 
           <aside className="hidden lg:block lg:col-span-4 sticky top-28">

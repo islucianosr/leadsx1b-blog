@@ -18,6 +18,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
   useEffect(() => {
     if (headings.length === 0) return;
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {

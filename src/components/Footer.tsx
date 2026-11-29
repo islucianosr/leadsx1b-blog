@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
 
         {/* Sub-footer Legal */}
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between border-t border-slate-100 pt-8 text-xs text-slate-400 gap-4">
-          <p>© {new Date().getFullYear()} Leadsx1B Inc. {isPt ? "Todos os direitos reservados." : "All rights reserved."}</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Leadsx1B Inc. {isPt ? "Todos os direitos reservados." : "All rights reserved."}</p>
           <div className="flex items-center gap-6">
             <Link href={isPt ? "/pt/privacidade" : "/privacy"} className="hover:text-slate-600 transition">
               {isPt ? "Privacidade" : "Privacy"}

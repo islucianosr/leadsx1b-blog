@@ -6,11 +6,14 @@ export const ReadingProgressBar: React.FC = () => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const handleScroll = () => {
-      const totalHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const scrollHeight =
+        document.documentElement.scrollHeight || document.body.scrollHeight || 0;
+      const totalHeight = scrollHeight - window.innerHeight;
       if (totalHeight <= 0) return;
-      const currentScroll = window.scrollY;
+      const currentScroll = window.scrollY || window.pageYOffset || 0;
       const calculated = Math.min(
         100,
         Math.max(0, (currentScroll / totalHeight) * 100)
