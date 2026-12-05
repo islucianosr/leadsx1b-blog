@@ -9,11 +9,13 @@ export const metadata: Metadata = {
   description: "Bilingual blog with insights on B2B lead generation and sales.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   verification: {
     google: "-4b7hdCI_mrtJIsNZTrLmZ2v11Yq1PoPoRKQPfl6kwg",
@@ -28,9 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/favicon.ico" />
         <link rel="describedby" href="/llms.txt" />
       </head>
       <body>{children}</body>
